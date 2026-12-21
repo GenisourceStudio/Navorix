@@ -1,0 +1,21 @@
+export const categories = [
+  { id: 'hardware', name: 'Marine Hardware', count: 15, description: 'Deck fittings, hinges, handles and essential onboard hardware.', image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85' },
+  { id: 'mooring', name: 'Mooring & Anchoring', count: 9, description: 'Reliable connection and anchoring components for life on the water.', image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85' },
+  { id: 'plumbing', name: 'Plumbing & Water Systems', count: 10, description: 'Practical components for onboard water management.', image: 'https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1000&q=85' },
+  { id: 'maintenance', name: 'Maintenance & Accessories', count: 8, description: 'Thoughtful essentials for upkeep, service and everyday use.', image: 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=1000&q=85' },
+  { id: 'rigging', name: 'Rigging Hardware', count: 4, description: 'Purposeful hardware for rigging and onboard connections.', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85' },
+  { id: 'interior', name: 'Yacht Interior', count: 4, description: 'Finishing details designed for considered yacht spaces.', image: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1000&q=85' }
+]
+
+export const products = [
+  { slug: 'deck-cleat', name: 'Deck Cleat', category: 'hardware', code: 'NV-MH-001', summary: 'A considered deck fitting for dependable everyday mooring.', material: 'Stainless steel options', finish: 'Multiple finish options', image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=85' },
+  { slug: 'stainless-hinge', name: 'Stainless Hinge', category: 'hardware', code: 'NV-MH-002', summary: 'Marine-oriented hinge hardware for lockers and access panels.', material: 'Stainless steel options', finish: 'Polished / satin options', image: 'https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1200&q=85' },
+  { slug: 'anchor-roller', name: 'Anchor Roller', category: 'mooring', code: 'NV-MA-001', summary: 'A practical bow hardware component for anchoring arrangements.', material: 'Metal construction', finish: 'Project dependent', image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85' },
+  { slug: 'deck-filler', name: 'Deck Filler', category: 'plumbing', code: 'NV-PW-001', summary: 'A deck-level access component for onboard fill systems.', material: 'Material options by specification', finish: 'Project dependent', image: 'https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=85' },
+  { slug: 'inspection-hatch', name: 'Inspection Hatch', category: 'plumbing', code: 'NV-PW-002', summary: 'Access hardware for inspection and service applications.', material: 'Marine-grade material options', finish: 'Project dependent', image: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1200&q=85' },
+  { slug: 'maintenance-kit', name: 'Maintenance Essentials', category: 'maintenance', code: 'NV-MAINT-001', summary: 'Selected accessories for routine care and onboard upkeep.', material: 'Product dependent', finish: 'Product dependent', image: 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=1200&q=85' },
+  { slug: 'rigging-shackle', name: 'Rigging Shackle', category: 'rigging', code: 'NV-RH-001', summary: 'A connection component for selected rigging applications.', material: 'Metal construction', finish: 'Product dependent', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85' },
+  { slug: 'interior-hardware', name: 'Interior Hardware', category: 'interior', code: 'NV-YI-001', summary: 'Refined functional details for yacht interior environments.', material: 'Material options by specification', finish: 'Multiple finish options', image: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1200&q=85' }
+]
+
+export const getCategory = id => categories.find(c => c.id === id)
