@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Anchor, Check, ChevronDown, Menu, X, Waves, ShieldCheck, Settings2, Globe2, PackageCheck, Send, MoveUpRight } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Anchor, Check, ChevronDown, Menu, X, Waves, ShieldCheck, Settings2, Globe2, PackageCheck, Send, MoveUpRight, Search, FileText, ArrowLeftRight } from 'lucide-react'
 import { categories, products, getCategory } from './data'
+import { Solutions, Resources } from './BuyerPages'
 
 const photo = 'https://images.unsplash.com/photo-1569260179102-3c6e5a3b9f4f?auto=format&fit=crop&w=2200&q=90'
 
@@ -19,7 +20,7 @@ function Header() {
     <div className="header-inner"><Brand />
       <nav className={open ? 'nav nav-open' : 'nav'}>
         <NavLink onClick={close} to="/products">Products</NavLink>
-        <NavLink onClick={close} to="/manufacturing">Capabilities</NavLink>
+        <NavLink onClick={close} to="/solutions">Solutions</NavLink><NavLink onClick={close} to="/resources">Resources</NavLink><NavLink onClick={close} to="/manufacturing">Capabilities</NavLink>
         <NavLink onClick={close} to="/about">About</NavLink>
         <NavLink onClick={close} to="/contact" className="mobile-cta">Contact <ArrowUpRight size={15}/></NavLink>
       </nav>
@@ -33,7 +34,7 @@ function Footer() {
   return <footer className="footer">
     <div className="footer-main">
       <div><Brand light/><p className="footer-copy">Marine equipment, thoughtfully sourced.<br/>Built around the demands of life at sea.</p></div>
-      <div className="footer-links"><span className="eyebrow">EXPLORE</span><Link to="/products">Product range</Link><Link to="/manufacturing">Our capabilities</Link><Link to="/about">About NAVORIX</Link></div>
+      <div className="footer-links"><span className="eyebrow">EXPLORE</span><Link to="/products">Product range</Link><Link to="/solutions">Industry solutions</Link><Link to="/resources">Technical resources</Link><Link to="/manufacturing">Our capabilities</Link><Link to="/about">About NAVORIX</Link></div>
       <div className="footer-links"><span className="eyebrow">CONNECT</span><Link to="/contact">Request a quotation <ArrowUpRight size={14}/></Link><span>Global B2B enquiries</span><span>OEM / ODM discussions</span></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} NAVORIX. All rights reserved.</span><span>ENGINEERED FOR THE SEA.</span><a href="#top">BACK TO TOP ↑</a></div>
@@ -85,6 +86,7 @@ function Home() {
       </div>
     </section>
 
+    <section className="buyer-path section-pad"><SectionIntro index="05" kicker="BUILT FOR PROFESSIONAL BUYERS" title={<>From product search<br/><em>to supply solution.</em></>} text="Whether you are sourcing a single replacement component or coordinating a multi-line purchase, NAVORIX helps bring product requirements and supply options together." link="/solutions" linkText="Explore buyer solutions"/><div className="buyer-path-grid"><Link to="/products" className="buyer-path-card"><span>01 / DISCOVER</span><Search size={24}/><h3>Find the right product</h3><p>Explore product families and share the specifications that matter to your application.</p><b>Browse products ↗</b></Link><Link to="/solutions" className="buyer-path-card"><span>02 / SOURCE</span><ArrowLeftRight size={24}/><h3>Source across categories</h3><p>Coordinate multi-category requirements, OEM discussions and replacement sourcing.</p><b>See sourcing solutions ↗</b></Link><Link to="/resources" className="buyer-path-card"><span>03 / SPECIFY</span><FileText size={24}/><h3>Clarify the details</h3><p>Prepare dimensions, materials, drawings and inspection expectations for quotation.</p><b>View buyer resources ↗</b></Link></div></section>
     <section className="cta-band"><div><span className="eyebrow">LET'S MOVE FORWARD</span><h2>Have a project<br/>on the <em>horizon?</em></h2></div><div className="cta-side"><p>Tell us what you are sourcing. Our team will help you explore the right product and supply options.</p><ButtonLink to="/contact">Start a conversation</ButtonLink></div></section>
   </>
 }
@@ -145,5 +147,5 @@ function Contact() {
 function NotFound(){return <main className="not-found"><span className="eyebrow">404 / NOT FOUND</span><h1>This page is<br/><em>off the chart.</em></h1><ButtonLink to="/">Return home</ButtonLink></main>}
 
 export default function App() {
-  return <><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/products" element={<Products/>}/><Route path="/products/:slug" element={<ProductDetail/>}/><Route path="/manufacturing" element={<Manufacturing/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>
+  return <><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/products" element={<Products/>}/><Route path="/products/:slug" element={<ProductDetail/>}/><Route path="/manufacturing" element={<Manufacturing/>}/><Route path="/solutions" element={<Solutions/>}/><Route path="/resources" element={<Resources/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>
 }
