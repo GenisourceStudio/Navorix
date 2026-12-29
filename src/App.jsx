@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Route, Routes, useParams, useLocation } from 'react-router-dom'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Anchor, Check, ChevronDown, Menu, X, Waves, ShieldCheck, Settings2, Globe2, PackageCheck, Send, MoveUpRight, Search, FileText, ArrowLeftRight } from 'lucide-react'
 import { categories, products, getCategory } from './data'
@@ -24,18 +24,18 @@ function RouteSEO() {
     title: product.name + ' | ' + getCategory(product.category)?.name + ' | NAVORIX',
     description: product.name + ': ' + product.summary + ' Explore material and finish options, then contact NAVORIX for product specifications and a quotation.'
   } : { title: 'Page Not Found | NAVORIX', description: 'The requested NAVORIX page could not be found. Explore our marine equipment products or contact our team.' })
-  const canonical = SEO_BASE + (pathname === '/' ? '/' : pathname.replace(/\\/$/, ''))
+  const canonical = SEO_BASE + (pathname === '/' ? '/' : pathname.replace(/\/$/, ''))
   const breadcrumbItems = [{ name: 'Home', url: SEO_BASE + '/' }]
   if (pathname.startsWith('/products')) breadcrumbItems.push({ name: 'Products', url: SEO_BASE + '/products' })
   if (product) breadcrumbItems.push({ name: product.name, url: canonical })
-  else if (pathname !== '/' && PAGE_SEO[pathname]) breadcrumbItems.push({ name: pathname.slice(1).replace(/-/g, ' ').replace(/\\b\\w/g, c => c.toUpperCase()), url: canonical })
+  else if (pathname !== '/' && PAGE_SEO[pathname]) breadcrumbItems.push({ name: pathname.slice(1).replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), url: canonical })
   const schemas = [
     { '@context': 'https://schema.org', '@type': 'Organization', name: 'NAVORIX', url: SEO_BASE, description: PAGE_SEO['/'].description, brand: { '@type': 'Brand', name: 'NAVORIX' } },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'NAVORIX', url: SEO_BASE, inLanguage: 'en' },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbItems.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.url })) }
   ]
   if (product) schemas.push({ '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.summary, sku: product.code, image: product.image, category: getCategory(product.category)?.name, material: product.material, brand: { '@type': 'Brand', name: 'NAVORIX' }, url: canonical })
-  React.useEffect(() => {
+  useEffect(() => {
     document.title = page.title
     const setMeta = (selector, attribute, value, create) => {
       let element = document.head.querySelector(selector)
