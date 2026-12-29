@@ -19,16 +19,18 @@ const PAGE_SEO = {
 }
 function RouteSEO() {
   const { pathname } = useLocation()
-  const product = pathname.startsWith('/products/') ? products.find(item => item.slug === pathname.split('/').filter(Boolean)[1]) : null
-  const page = PAGE_SEO[pathname] || (product ? {
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
+  const product = normalizedPath.startsWith('/products/') ? products.find(item => item.slug === normalizedPath.split('/').filter(Boolean)[1]) : null
+  const page = PAGE_SEO[normalizedPath] || (product ? {
     title: product.name + ' | ' + getCategory(product.category)?.name + ' | NAVORIX',
     description: product.name + ': ' + product.summary + ' Explore material and finish options, then contact NAVORIX for product specifications and a quotation.'
   } : { title: 'Page Not Found | NAVORIX', description: 'The requested NAVORIX page could not be found. Explore our marine equipment products or contact our team.' })
-  const canonical = SEO_BASE + (pathname === '/' ? '/' : pathname.replace(/\/$/, ''))
+  const canonical = SEO_BASE + (normalizedPath === '/' ? '/' : normalizedPath)
   const breadcrumbItems = [{ name: 'Home', url: SEO_BASE + '/' }]
-  if (pathname.startsWith('/products')) breadcrumbItems.push({ name: 'Products', url: SEO_BASE + '/products' })
+  if (normalizedPath.startsWith('/products')) breadcrumbItems.push({ name: 'Products', url: SEO_BASE + '/products' })
   if (product) breadcrumbItems.push({ name: product.name, url: canonical })
-  else if (pathname !== '/' && PAGE_SEO[pathname]) breadcrumbItems.push({ name: pathname.slice(1).replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), url: canonical })
+  else if (normalizedPath !== '/' && PAGE_SEO[normalizedPath]) breadcrumbItems.push({ name: normalizedPath.slice(1).replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), url: canonical })
+  const socialImage = product?.image || 'https://images.unsplash.com/photo-1569260179102-3c6e5a3b9f4f?auto=format&fit=crop&w=1200&q=85'
   const schemas = [
     { '@context': 'https://schema.org', '@type': 'Organization', name: 'NAVORIX', url: SEO_BASE, description: PAGE_SEO['/'].description, brand: { '@type': 'Brand', name: 'NAVORIX' } },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'NAVORIX', url: SEO_BASE, inLanguage: 'en' },
@@ -48,6 +50,8 @@ function RouteSEO() {
     setMeta('meta[property="og:title"]', 'content', page.title, { property: 'og:title' })
     setMeta('meta[property="og:description"]', 'content', page.description, { property: 'og:description' })
     setMeta('meta[property="og:url"]', 'content', canonical, { property: 'og:url' })
+    setMeta('meta[property="og:image"]', 'content', socialImage, { property: 'og:image' })
+    setMeta('meta[name="twitter:image"]', 'content', socialImage, { name: 'twitter:image' })
     setMeta('meta[property="og:site_name"]', 'content', 'NAVORIX', { property: 'og:site_name' })
     setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image', { name: 'twitter:card' })
     setMeta('meta[name="twitter:title"]', 'content', page.title, { name: 'twitter:title' })
@@ -58,7 +62,7 @@ function RouteSEO() {
     let jsonLd = document.getElementById('navorix-jsonld')
     if (!jsonLd) { jsonLd = document.createElement('script'); jsonLd.id = 'navorix-jsonld'; jsonLd.type = 'application/ld+json'; document.head.appendChild(jsonLd) }
     jsonLd.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': schemas })
-  }, [pathname, page.title, page.description, canonical, product])
+  }, [normalizedPath, page.title, page.description, canonical, product, socialImage])
   return null
 }
 
