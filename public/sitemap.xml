@@ -2,36 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://navorix-mu.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/deck-cleat</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/stainless-hinge</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/316l-anchor</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/anchor-roller</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/deck-filler</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/inspection-hatch</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/maintenance-kit</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/rigging-shackle</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/interior-hardware</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/deck-plate</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/marine-lock-latch</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/folding-step-pedal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/marine-anchor</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/anchor-swivel</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/marine-bollard</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/chain-stopper</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/anchor-cable-guide</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/thru-hull-fitting</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/intake-strainer-valve</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/cable-guide</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/precision-rigging</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/thru-hull-outlet</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/intake-strainer-valves</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/tank-vent</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/bimini-top-cap</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/deck-filler</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/scupper-drain</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/marine-cleat</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/casting-hinge</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/floor-lift-ring</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/deck-plate</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/lock-ring-latch</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/folding-step-pedal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/swim-ladder</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/external-top-cap</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/slide-jaw-slide</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/bimini-deck-hinge</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/deck-hinge</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/tube-bracket</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/rail-connector</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/round-base</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/fishing-rod-holder</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/antenna-base</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/products/steering-wheel</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/boat-hook</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/round-base-fitting</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://navorix-mu.vercel.app/products/rigging-turnbuckle</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/316l-boat-hook</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://navorix-mu.vercel.app/solutions</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://navorix-mu.vercel.app/resources</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://navorix-mu.vercel.app/manufacturing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
