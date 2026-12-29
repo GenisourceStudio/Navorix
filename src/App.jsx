@@ -119,7 +119,7 @@ function Home() {
         <p>Purposeful marine hardware and yacht accessories.<br className="desktop-only"/> Selected with precision. Made for life on the water.</p>
         <div className="hero-actions"><ButtonLink to="/products">Discover our range</ButtonLink><Link className="hero-secondary" to="/about">The NAVORIX story <ArrowUpRight size={15}/></Link></div>
       </div>
-      <div className="hero-meta"><span>01 — 06 / PRODUCT UNIVERSE</span><span>DESIGNED AROUND THE ELEMENTS</span><a href="#intro">SCROLL TO EXPLORE <ArrowDownRight size={14}/></a></div>
+      <div className="hero-meta"><span>01 — 05 / PRODUCT UNIVERSE</span><span>DESIGNED AROUND THE ELEMENTS</span><a href="#intro">SCROLL TO EXPLORE <ArrowDownRight size={14}/></a></div>
       <div className="hero-vertical">NAVORIX · MARINE EQUIPMENT</div>
     </section>
 
@@ -130,7 +130,7 @@ function Home() {
 
     <section className="range-section section-pad">
       <SectionIntro index="02" kicker="THE COLLECTION" title={<>A complete range.<br/><em>One clear standard.</em></>} text="Explore five product families and 29 product selections for professional marine applications." link="/products" linkText="View all products"/>
-      <div className="category-grid">{categories.map((c, i) => <Link to="/products" className={`category-card category-${i}`} key={c.id}><img src={c.image} alt={c.name}/><div className="category-shade"/><div className="category-top"><span>0{i+1} / 06</span><span>{String(c.count).padStart(2,'0')} ITEMS</span></div><div className="category-bottom"><div><h3>{c.name}</h3><p>{c.description}</p></div><span className="round-arrow"><ArrowUpRight size={19}/></span></div></Link>)}</div>
+      <div className="category-grid">{categories.map((c, i) => <Link to="/products" className={`category-card category-${i}`} key={c.id}><img src={c.image} alt={c.name}/><div className="category-shade"/><div className="category-top"><span>0{i+1} / 05</span><span>{String(c.count).padStart(2,'0')} ITEMS</span></div><div className="category-bottom"><div><h3>{c.name}</h3><p>{c.description}</p></div><span className="round-arrow"><ArrowUpRight size={19}/></span></div></Link>)}</div>
     </section>
 
     <section className="manifesto">
