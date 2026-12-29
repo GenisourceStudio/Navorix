@@ -1,10 +1,10 @@
 export const categories = [
-  { id: 'hardware', name: 'Marine Hardware', count: 15, description: 'Deck fittings, hinges, handles and essential onboard hardware.', image: 'https://marisolmarine.com/cdn/shop/collections/Deck_Hardware_1024x1024.png?v=1770349818' },
-  { id: 'mooring', name: 'Mooring & Anchoring', count: 9, description: 'Reliable connection and anchoring components for life on the water.', image: 'https://tecisoft.com/cdn/shop/files/Lewmar-66840066-Stainless-Steel-Anchor-Bow-Roller.jpg?v=1712212030&width=1946' },
-  { id: 'plumbing', name: 'Plumbing & Water Systems', count: 10, description: 'Practical components for onboard water management.', image: 'https://rimalmarine.ae/cdn/shop/files/316_Stainless_Steel_Marine_Deck_Fill_Fittings_Water_Fuel_Diesel_1-1_2.jpg?v=1774174046&width=947' },
-  { id: 'maintenance', name: 'Maintenance & Accessories', count: 8, description: 'Thoughtful essentials for upkeep, service and everyday use.', image: 'https://captainspreferredproducts.com/cdn/shop/files/PRODUCT-SILO-Soft-Brush-Handle-Kit-Closeup.jpg?v=1751558649&width=1445' },
-  { id: 'rigging', name: 'Rigging Hardware', count: 4, description: 'Purposeful hardware for rigging and onboard connections.', image: 'https://www.su-industries.com/u_file/1905/products/22/04a431e42c.png' },
-  { id: 'interior', name: 'Yacht Interior', count: 4, description: 'Finishing details designed for considered yacht spaces.', image: 'https://img.nauticexpo.it/images_ne/photo-g/30300-11993815.jpg' }
+  { id: 'hardware', name: 'Marine Hardware', count: 2, description: 'Deck fittings, hinges, handles and essential onboard hardware.', image: 'https://marisolmarine.com/cdn/shop/collections/Deck_Hardware_1024x1024.png?v=1770349818' },
+  { id: 'mooring', name: 'Mooring & Anchoring', count: 1, description: 'Reliable connection and anchoring components for life on the water.', image: 'https://tecisoft.com/cdn/shop/files/Lewmar-66840066-Stainless-Steel-Anchor-Bow-Roller.jpg?v=1712212030&width=1946' },
+  { id: 'plumbing', name: 'Plumbing & Water Systems', count: 2, description: 'Practical components for onboard water management.', image: 'https://rimalmarine.ae/cdn/shop/files/316_Stainless_Steel_Marine_Deck_Fill_Fittings_Water_Fuel_Diesel_1-1_2.jpg?v=1774174046&width=947' },
+  { id: 'maintenance', name: 'Maintenance & Accessories', count: 1, description: 'Thoughtful essentials for upkeep, service and everyday use.', image: 'https://captainspreferredproducts.com/cdn/shop/files/PRODUCT-SILO-Soft-Brush-Handle-Kit-Closeup.jpg?v=1751558649&width=1445' },
+  { id: 'rigging', name: 'Rigging Hardware', count: 1, description: 'Purposeful hardware for rigging and onboard connections.', image: 'https://www.su-industries.com/u_file/1905/products/22/04a431e42c.png' },
+  { id: 'interior', name: 'Yacht Interior', count: 1, description: 'Finishing details designed for considered yacht spaces.', image: 'https://img.nauticexpo.it/images_ne/photo-g/30300-11993815.jpg' }
 ]
 
 export const products = [
