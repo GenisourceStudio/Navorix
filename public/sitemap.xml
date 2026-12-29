@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://navorix-mu.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/deck-cleat</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/stainless-hinge</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/anchor-roller</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/deck-filler</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/inspection-hatch</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/maintenance-kit</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/rigging-shackle</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/products/interior-hardware</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/solutions</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/resources</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/manufacturing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://navorix-mu.vercel.app/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>
