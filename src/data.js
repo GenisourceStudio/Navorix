@@ -2,60 +2,64 @@ const categoryImages = {
   hardware: 'https://marisolmarine.com/cdn/shop/collections/Deck_Hardware_1024x1024.png?v=1770349818',
   mooring: 'https://tecisoft.com/cdn/shop/files/Lewmar-66840066-Stainless-Steel-Anchor-Bow-Roller.jpg?v=1712212030&width=1946',
   plumbing: 'https://rimalmarine.ae/cdn/shop/files/316_Stainless_Steel_Marine_Deck_Fill_Fittings_Water_Fuel_Diesel_1-1_2.jpg?v=1774174046&width=947',
-  maintenance: 'https://captainspreferredproducts.com/cdn/shop/files/PRODUCT-SILO-Soft-Brush-Handle-Kit-Closeup.jpg?v=1751558649&width=1445',
-  rigging: 'https://image.made-in-china.com/202f0j00BvwoOfmIGubS/Marine-Hardware-Rigging-Stainless-Steel-D-Shackle-Lifting-Drop-Forged-Shackle-with-Screw-Pin.jpg',
-  interior: 'https://img.nauticexpo.it/images_ne/photo-g/30300-11993815.jpg',
   bimini: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85',
   steering: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1200&q=85'
 }
 
 export const categories = [
-  { id: 'hardware', name: 'Deck & Cabin Hardware', count: 5, description: 'Cleats, hinges, deck plates and functional fittings for yacht decks and cabins.', image: categoryImages.hardware },
-  { id: 'mooring', name: 'Anchoring & Mooring', count: 6, description: 'Anchors, bow rollers and dependable components for anchoring and mooring systems.', image: categoryImages.mooring },
-  { id: 'plumbing', name: 'Hull & Fluid Systems', count: 5, description: 'Thru-hull fittings, strainers, vents and deck fillers for onboard fluid systems.', image: categoryImages.plumbing },
-  { id: 'bimini', name: 'Bimini & Tube Fittings', count: 5, description: 'Tube connectors, eye ends, brackets and fittings for canopy and rail assemblies.', image: categoryImages.bimini },
-  { id: 'steering', name: 'Steering & Accessories', count: 5, description: 'Steering wheels, rod holders, antenna bases and practical deck accessories.', image: categoryImages.steering },
-  { id: 'rigging', name: 'Rigging Hardware', count: 2, description: 'Marine-grade connection components for selected rigging applications.', image: categoryImages.rigging },
-  { id: 'maintenance', name: 'Maintenance & Accessories', count: 1, description: 'Selected essentials for routine care, service and onboard upkeep.', image: categoryImages.maintenance },
-  { id: 'interior', name: 'Yacht Interior', count: 1, description: 'Refined functional details for considered yacht interior spaces.', image: categoryImages.interior }
+  { id: 'mooring', name: 'Anchoring & Mooring', count: 7, description: 'Anchors, rollers, swivels, bollards, chain stoppers, cable guides and precision rigging.', image: categoryImages.mooring },
+  { id: 'plumbing', name: 'Hull & Fluid Systems', count: 5, description: 'Through-hull outlets, intake strainers, tank vents, deck fillers and scupper drains.', image: categoryImages.plumbing },
+  { id: 'hardware', name: 'Deck & Cabin Hardware', count: 7, description: 'Marine cleats, casting hinges, lift rings, deck plates, latches, folding steps and swim ladders.', image: categoryImages.hardware },
+  { id: 'bimini', name: 'Bimini & Tube Fittings', count: 6, description: 'Top caps, jaw slides, deck hinges, tube brackets, rail connectors and round bases.', image: categoryImages.bimini },
+  { id: 'steering', name: 'Steering & Accessories', count: 4, description: 'Fishing rod holders, antenna bases, steering wheels and 316L boat hooks.', image: categoryImages.steering }
 ]
 
+const makeProduct = (slug, name, category, code, summary, image) => ({
+  slug, name, category, code, summary,
+  material: 'Material grade and alloy to be confirmed against the selected model and purchase specification',
+  finish: 'Finish options to be confirmed by model',
+  image
+})
+
 export const products = [
-  { slug: 'deck-cleat', name: 'Deck Cleat', category: 'hardware', code: 'NV-DH-001', summary: 'A considered deck fitting for dependable everyday mooring.', material: '316 / 316L stainless steel options', finish: 'Polished / satin options', image: categoryImages.hardware },
-  { slug: 'stainless-hinge', name: 'Stainless Hinge', category: 'hardware', code: 'NV-DH-002', summary: 'Marine-oriented hinge hardware for lockers, doors and access panels.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.hardware },
-  { slug: 'deck-plate', name: 'Deck Plate', category: 'hardware', code: 'NV-DH-003', summary: 'A deck access fitting for inspection, service and equipment access.', material: '316 / 316L stainless steel options', finish: 'Polished / satin options', image: categoryImages.hardware },
-  { slug: 'marine-lock-latch', name: 'Marine Lock Ring & Latch', category: 'hardware', code: 'NV-DH-004', summary: 'Functional locking hardware for selected marine compartments and access panels.', material: 'Stainless steel options', finish: 'Project dependent', image: categoryImages.hardware },
-  { slug: 'folding-step-pedal', name: 'Folding Step Pedal', category: 'hardware', code: 'NV-DH-005', summary: 'A compact folding step component for selected deck and boarding applications.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.hardware },
+  // Anchoring & Mooring
+  makeProduct('316l-anchor', '316L Anchor', 'mooring', 'NV-AM-001', 'Marine anchor range covering selected Bruce, Plow, Delta and Danforth-style profiles. Confirm vessel size, anchor weight and seabed application when enquiring.', categoryImages.mooring),
+  makeProduct('anchor-roller', 'Anchor Roller', 'mooring', 'NV-AM-002', 'Bow-mounted roller assemblies for guiding and deploying compatible anchors and chains.', categoryImages.mooring),
+  makeProduct('anchor-swivel', 'Anchor Swivel', 'mooring', 'NV-AM-003', 'Articulating anchor-to-chain connectors designed for compatible ground tackle configurations.', categoryImages.mooring),
+  makeProduct('marine-bollard', 'Marine Bollard', 'mooring', 'NV-AM-004', 'Deck-mounted mooring bollards in selected profiles for vessel and dockside applications.', categoryImages.mooring),
+  makeProduct('chain-stopper', 'Chain Stopper', 'mooring', 'NV-AM-005', 'Chain securing hardware for compatible anchoring and windlass arrangements.', categoryImages.mooring),
+  makeProduct('cable-guide', 'Cable Guide', 'mooring', 'NV-AM-006', 'Marine chocks, fairleads and hawse-style guides for selected rope and cable routing applications.', categoryImages.mooring),
+  makeProduct('precision-rigging', 'Precision Rigging', 'mooring', 'NV-AM-007', 'Selected rigging components including eye bolts, shackles and pad eyes. Working loads and dimensions require model-specific confirmation.', categoryImages.mooring),
 
-  { slug: 'anchor-roller', name: 'Anchor Roller', category: 'mooring', code: 'NV-AM-001', summary: 'A bow-mounted hardware component designed for selected anchoring arrangements.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.mooring },
-  { slug: 'marine-anchor', name: 'Marine Anchor', category: 'mooring', code: 'NV-AM-002', summary: 'Anchor designs for different vessel types and seabed conditions; model selection requires application review.', material: '316 / 316L stainless steel options', finish: 'Polished finish options', image: categoryImages.mooring },
-  { slug: 'anchor-swivel', name: 'Anchor Swivel Connector', category: 'mooring', code: 'NV-AM-003', summary: 'A connecting fitting between anchor and chain for compatible anchoring systems.', material: '316 / 316L stainless steel options', finish: 'Polished finish options', image: categoryImages.mooring },
-  { slug: 'marine-bollard', name: 'Marine Bollard', category: 'mooring', code: 'NV-AM-004', summary: 'A deck-mounted mooring fitting for selected vessel and dockside applications.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.mooring },
-  { slug: 'chain-stopper', name: 'Chain Stopper', category: 'mooring', code: 'NV-AM-005', summary: 'A chain securing component for compatible anchoring and windlass arrangements.', material: 'Stainless steel options', finish: 'Project dependent', image: categoryImages.mooring },
-  { slug: 'anchor-cable-guide', name: 'Anchor Cable Guide', category: 'mooring', code: 'NV-AM-006', summary: 'A guide fitting for routing and managing selected anchoring lines or cables.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.mooring },
+  // Hull & Fluid Systems
+  makeProduct('thru-hull-outlet', 'Thru-Hull Outlet', 'plumbing', 'NV-HF-001', 'Through-hull outlet fittings for compatible vessel plumbing and discharge installations. Thread standard and dimensions are confirmed by model.', categoryImages.plumbing),
+  makeProduct('intake-strainer-valves', 'Intake Strainer & Valves', 'plumbing', 'NV-HF-002', 'Raw-water intake strainers and compatible valve products for selected onboard fluid systems.', categoryImages.plumbing),
+  makeProduct('tank-vent', 'Tank Vent', 'plumbing', 'NV-HF-003', 'Vent fittings for compatible fuel and water tank installations. Connection type and application must be specified.', categoryImages.plumbing),
+  makeProduct('deck-filler', 'Deck Filler', 'plumbing', 'NV-HF-004', 'Deck fill fittings for selected onboard water, fuel and waste tank applications.', categoryImages.plumbing),
+  makeProduct('scupper-drain', 'Scupper Drain', 'plumbing', 'NV-HF-005', 'Cockpit and deck drainage fittings for compatible marine drainage layouts.', categoryImages.plumbing),
 
-  { slug: 'deck-filler', name: 'Deck Filler', category: 'plumbing', code: 'NV-HF-001', summary: 'A deck-level access component for onboard water, fuel or waste fill systems.', material: '316 / 316L stainless steel options', finish: 'Polished / satin options', image: categoryImages.plumbing },
-  { slug: 'inspection-hatch', name: 'Inspection Hatch', category: 'plumbing', code: 'NV-HF-002', summary: 'Access hardware for inspection and service applications.', material: 'Marine-grade material options', finish: 'Project dependent', image: categoryImages.plumbing },
-  { slug: 'thru-hull-fitting', name: 'Thru-Hull Fitting', category: 'plumbing', code: 'NV-HF-003', summary: 'A hull penetration fitting available in selected threaded and hose-connection configurations.', material: '316 / 316L stainless steel options', finish: 'Polished / satin options', image: categoryImages.plumbing },
-  { slug: 'intake-strainer-valve', name: 'Intake Strainer & Valve', category: 'plumbing', code: 'NV-HF-004', summary: 'A water intake and filtration component for compatible onboard fluid systems.', material: 'Marine-grade material options', finish: 'Project dependent', image: categoryImages.plumbing },
-  { slug: 'tank-vent', name: 'Tank Vent', category: 'plumbing', code: 'NV-HF-005', summary: 'A vent fitting for compatible onboard tank installations.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.plumbing },
+  // Deck & Cabin Hardware
+  makeProduct('marine-cleat', 'Marine Cleat', 'hardware', 'NV-DH-001', 'Marine cleat range including pull-up, folding and stud-mounted configurations.', categoryImages.hardware),
+  makeProduct('casting-hinge', 'Casting Hinge', 'hardware', 'NV-DH-002', 'Cast marine hinges for selected deck, hatch, locker and access-panel applications.', categoryImages.hardware),
+  makeProduct('floor-lift-ring', 'Floor Lift Ring', 'hardware', 'NV-DH-003', 'Flush lift rings and spring-return pull fittings for selected floor, hatch and locker access points.', categoryImages.hardware),
+  makeProduct('deck-plate', 'Deck Plate', 'hardware', 'NV-DH-004', 'Locking inspection and access plates for compatible deck and bilge applications.', categoryImages.hardware),
+  makeProduct('lock-ring-latch', 'Lock Ring & Latch', 'hardware', 'NV-DH-005', 'Marine locking hardware including selected compression cam locks and latches.', categoryImages.hardware),
+  makeProduct('folding-step-pedal', 'Folding Step Pedal', 'hardware', 'NV-DH-006', 'Folding step fittings for selected mast, deck and service access applications.', categoryImages.hardware),
+  makeProduct('swim-ladder', 'Swim Ladder', 'hardware', 'NV-DH-007', 'Marine boarding ladder range including selected telescopic and folding configurations.', categoryImages.hardware),
 
-  { slug: 'bimini-top-cap', name: 'Bimini Top Cap & Eye End', category: 'bimini', code: 'NV-BT-001', summary: 'A tube-end fitting for selected bimini and canopy frame connections.', material: '316 stainless steel options', finish: 'Polished finish options', image: categoryImages.bimini },
-  { slug: 'slide-jaw-slide', name: 'Slide Jaw Slide', category: 'bimini', code: 'NV-BT-002', summary: 'An adjustable tube fitting for compatible marine canopy and frame assemblies.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.bimini },
-  { slug: 'bimini-deck-hinge', name: 'Bimini Deck Hinge', category: 'bimini', code: 'NV-BT-003', summary: 'A deck connection fitting for selected bimini and tubular frame installations.', material: '316 stainless steel options', finish: 'Polished finish options', image: categoryImages.bimini },
-  { slug: 'tube-bracket', name: 'Marine Tube Bracket', category: 'bimini', code: 'NV-BT-004', summary: 'A support bracket for compatible tube, rail and canopy assemblies.', material: 'Stainless steel options', finish: 'Project dependent', image: categoryImages.bimini },
-  { slug: 'rail-connector', name: 'Rail Connector', category: 'bimini', code: 'NV-BT-005', summary: 'A connector fitting for selected marine rail and tube configurations.', material: '316 stainless steel options', finish: 'Polished / satin options', image: categoryImages.bimini },
+  // Bimini & Tube Fittings
+  makeProduct('external-top-cap', 'External Top Cap', 'bimini', 'NV-BT-001', 'External tube-end caps and top fittings for compatible bimini and rail assemblies.', categoryImages.bimini),
+  makeProduct('slide-jaw-slide', 'Slide Jaw Slide', 'bimini', 'NV-BT-002', 'Sleeve and split clamp-on jaw slide fittings for selected marine tube systems.', categoryImages.bimini),
+  makeProduct('deck-hinge', 'Deck Hinge', 'bimini', 'NV-BT-003', 'Deck-mounted hinge and swivel-base fittings for compatible canopy and tubular frame structures.', categoryImages.bimini),
+  makeProduct('tube-bracket', 'Tube Bracket', 'bimini', 'NV-BT-004', 'Tube brackets and rail stanchion fittings for selected marine frame geometries.', categoryImages.bimini),
+  makeProduct('rail-connector', 'Rail Connector', 'bimini', 'NV-BT-005', 'Elbow, tee and multi-way connector fittings for compatible marine rail and tube assemblies.', categoryImages.bimini),
+  makeProduct('round-base', 'Round Base', 'bimini', 'NV-BT-006', 'Round mounting bases in selected angles for compatible marine railing and tube installations.', categoryImages.bimini),
 
-  { slug: 'fishing-rod-holder', name: 'Fishing Rod Holder', category: 'steering', code: 'NV-SA-001', summary: 'A deck-mounted rod holder for selected recreational and sportfishing vessels.', material: '316 / 316L stainless steel options', finish: 'Polished finish options', image: categoryImages.steering },
-  { slug: 'antenna-base', name: 'Antenna Base', category: 'steering', code: 'NV-SA-002', summary: 'A mounting base for compatible marine antenna installations.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.steering },
-  { slug: 'steering-wheel', name: 'Marine Steering Wheel', category: 'steering', code: 'NV-SA-003', summary: 'A helm steering component available for selected vessel configurations.', material: 'Material options by specification', finish: 'Multiple finish options', image: categoryImages.steering },
-  { slug: 'boat-hook', name: '316L Boat Hook', category: 'steering', code: 'NV-SA-004', summary: 'A practical boat hook for selected docking, handling and onboard tasks.', material: '316L stainless steel options', finish: 'Polished finish options', image: categoryImages.steering },
-  { slug: 'round-base-fitting', name: 'Round Base Fitting', category: 'steering', code: 'NV-SA-005', summary: 'A round mounting base for compatible marine accessories and fittings.', material: 'Stainless steel options', finish: 'Polished / satin options', image: categoryImages.steering },
-
-  { slug: 'rigging-shackle', name: 'Rigging Shackle', category: 'rigging', code: 'NV-RH-001', summary: 'A connection component for selected rigging applications.', material: '316 / 316L stainless steel options', finish: 'Polished / satin options', image: categoryImages.rigging },
-  { slug: 'rigging-turnbuckle', name: 'Rigging Turnbuckle', category: 'rigging', code: 'NV-RH-002', summary: 'An adjustable tensioning component for compatible marine rigging systems.', material: 'Stainless steel options', finish: 'Polished finish options', image: categoryImages.rigging },
-  { slug: 'maintenance-kit', name: 'Maintenance Essentials', category: 'maintenance', code: 'NV-MA-001', summary: 'Selected accessories for routine care and onboard upkeep.', material: 'Product dependent', finish: 'Product dependent', image: categoryImages.maintenance },
-  { slug: 'interior-hardware', name: 'Interior Hardware', category: 'interior', code: 'NV-YI-001', summary: 'Refined functional details for yacht interior environments.', material: 'Material options by specification', finish: 'Multiple finish options', image: categoryImages.interior }
+  // Steering & Accessories
+  makeProduct('fishing-rod-holder', 'Fishing Rod Holder', 'steering', 'NV-SA-001', 'Marine rod holder range including selected flush-mount, side-mount and clamp-on configurations.', categoryImages.steering),
+  makeProduct('antenna-base', 'Antenna Base', 'steering', 'NV-SA-002', 'Mounting bases for compatible VHF, GPS and other marine antenna installations.', categoryImages.steering),
+  makeProduct('steering-wheel', 'Steering Wheel', 'steering', 'NV-SA-003', 'Marine helm steering wheels for selected vessel steering systems and hub configurations.', categoryImages.steering),
+  makeProduct('316l-boat-hook', '316L Boat Hook', 'steering', 'NV-SA-004', 'Boat hook products for selected docking, line handling and onboard utility applications.', categoryImages.steering)
 ]
 
 export const getCategory = id => categories.find(c => c.id === id)
