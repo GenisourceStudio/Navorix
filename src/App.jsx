@@ -1,10 +1,66 @@
 import { useMemo, useState } from 'react'
-import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useParams, useLocation } from 'react-router-dom'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Anchor, Check, ChevronDown, Menu, X, Waves, ShieldCheck, Settings2, Globe2, PackageCheck, Send, MoveUpRight, Search, FileText, ArrowLeftRight } from 'lucide-react'
 import { categories, products, getCategory } from './data'
 import { Solutions, Resources } from './BuyerPages'
 
 const photo = 'https://images.unsplash.com/photo-1569260179102-3c6e5a3b9f4f?auto=format&fit=crop&w=2200&q=90'
+
+
+const SEO_BASE = 'https://navorix-mu.vercel.app'
+const PAGE_SEO = {
+  '/': { title: 'NAVORIX | Marine Hardware & Yacht Accessories Supplier', description: 'Source marine hardware and yacht accessories with NAVORIX. Explore deck fittings, mooring, plumbing, rigging and yacht interior products for professional B2B buyers.' },
+  '/products': { title: 'Marine Hardware & Yacht Accessories | NAVORIX Products', description: 'Explore NAVORIX marine hardware, mooring and anchoring, plumbing, maintenance, rigging and yacht interior product selections for professional buyers.' },
+  '/solutions': { title: 'Marine Equipment Sourcing for Shipyards & Yacht Builders | NAVORIX', description: 'Marine equipment sourcing support for yacht builders, shipyards, refit teams, repair companies and marine distributors.' },
+  '/resources': { title: 'Marine Equipment Buying Guides & Resources | NAVORIX', description: 'Practical marine equipment resources covering stainless steel grades, RFQ preparation, yacht replacement parts and multi-category sourcing.' },
+  '/manufacturing': { title: 'Marine Equipment Manufacturing & Supply Capabilities | NAVORIX', description: 'Learn how NAVORIX coordinates marine product selection, China-based manufacturing partners, specification alignment and quality expectations.' },
+  '/about': { title: 'About NAVORIX | Premium Marine Equipment Supply', description: 'Discover NAVORIX, a marine equipment brand connecting global B2B buyers with considered yacht hardware products and supply partners.' },
+  '/contact': { title: 'Contact NAVORIX | Marine Equipment & Yacht Hardware Enquiries', description: 'Contact NAVORIX for marine hardware quotations, yacht accessory sourcing, replacement components and OEM or ODM discussions.' }
+}
+function RouteSEO() {
+  const { pathname } = useLocation()
+  const product = pathname.startsWith('/products/') ? products.find(item => item.slug === pathname.split('/').filter(Boolean)[1]) : null
+  const page = PAGE_SEO[pathname] || (product ? {
+    title: product.name + ' | ' + getCategory(product.category)?.name + ' | NAVORIX',
+    description: product.name + ': ' + product.summary + ' Explore material and finish options, then contact NAVORIX for product specifications and a quotation.'
+  } : { title: 'Page Not Found | NAVORIX', description: 'The requested NAVORIX page could not be found. Explore our marine equipment products or contact our team.' })
+  const canonical = SEO_BASE + (pathname === '/' ? '/' : pathname.replace(/\\/$/, ''))
+  const breadcrumbItems = [{ name: 'Home', url: SEO_BASE + '/' }]
+  if (pathname.startsWith('/products')) breadcrumbItems.push({ name: 'Products', url: SEO_BASE + '/products' })
+  if (product) breadcrumbItems.push({ name: product.name, url: canonical })
+  else if (pathname !== '/' && PAGE_SEO[pathname]) breadcrumbItems.push({ name: pathname.slice(1).replace(/-/g, ' ').replace(/\\b\\w/g, c => c.toUpperCase()), url: canonical })
+  const schemas = [
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'NAVORIX', url: SEO_BASE, description: PAGE_SEO['/'].description, brand: { '@type': 'Brand', name: 'NAVORIX' } },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'NAVORIX', url: SEO_BASE, inLanguage: 'en' },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbItems.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.url })) }
+  ]
+  if (product) schemas.push({ '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.summary, sku: product.code, image: product.image, category: getCategory(product.category)?.name, material: product.material, brand: { '@type': 'Brand', name: 'NAVORIX' }, url: canonical })
+  React.useEffect(() => {
+    document.title = page.title
+    const setMeta = (selector, attribute, value, create) => {
+      let element = document.head.querySelector(selector)
+      if (!element && create) { element = document.createElement('meta'); Object.entries(create).forEach(([key, val]) => element.setAttribute(key, val)); document.head.appendChild(element) }
+      if (element) element.setAttribute(attribute, value)
+    }
+    setMeta('meta[name="description"]', 'content', page.description, { name: 'description' })
+    setMeta('meta[name="robots"]', 'content', 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1', { name: 'robots' })
+    setMeta('meta[property="og:type"]', 'content', product ? 'product' : 'website', { property: 'og:type' })
+    setMeta('meta[property="og:title"]', 'content', page.title, { property: 'og:title' })
+    setMeta('meta[property="og:description"]', 'content', page.description, { property: 'og:description' })
+    setMeta('meta[property="og:url"]', 'content', canonical, { property: 'og:url' })
+    setMeta('meta[property="og:site_name"]', 'content', 'NAVORIX', { property: 'og:site_name' })
+    setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image', { name: 'twitter:card' })
+    setMeta('meta[name="twitter:title"]', 'content', page.title, { name: 'twitter:title' })
+    setMeta('meta[name="twitter:description"]', 'content', page.description, { name: 'twitter:description' })
+    let canonicalLink = document.head.querySelector('link[rel="canonical"]')
+    if (!canonicalLink) { canonicalLink = document.createElement('link'); canonicalLink.rel = 'canonical'; document.head.appendChild(canonicalLink) }
+    canonicalLink.href = canonical
+    let jsonLd = document.getElementById('navorix-jsonld')
+    if (!jsonLd) { jsonLd = document.createElement('script'); jsonLd.id = 'navorix-jsonld'; jsonLd.type = 'application/ld+json'; document.head.appendChild(jsonLd) }
+    jsonLd.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': schemas })
+  }, [pathname, page.title, page.description, canonical, product])
+  return null
+}
 
 function Brand({ light = false }) {
   return <Link to="/" className={`brand ${light ? 'brand-light' : ''}`} aria-label="NAVORIX home">
@@ -69,7 +125,7 @@ function Home() {
     </section>
 
     <section className="range-section section-pad">
-      <SectionIntro index="02" kicker="THE COLLECTION" title={<>A complete range.<br/><em>One clear standard.</em></>} text="Explore six product families selected for the functional details that make a difference on board." link="/products" linkText="View all products"/>
+      <SectionIntro index="02" kicker="THE COLLECTION" title={<>A complete range.<br/><em>One clear standard.</em></>} text="Explore six product families and eight currently listed product selections for professional marine applications." link="/products" linkText="View all products"/>
       <div className="category-grid">{categories.map((c, i) => <Link to="/products" className={`category-card category-${i}`} key={c.id}><img src={c.image} alt={c.name}/><div className="category-shade"/><div className="category-top"><span>0{i+1} / 06</span><span>{String(c.count).padStart(2,'0')} ITEMS</span></div><div className="category-bottom"><div><h3>{c.name}</h3><p>{c.description}</p></div><span className="round-arrow"><ArrowUpRight size={19}/></span></div></Link>)}</div>
     </section>
 
@@ -100,10 +156,10 @@ function Products() {
   const visible = useMemo(() => filter === 'all' ? products : products.filter(p => p.category === filter), [filter])
   return <>
     <PageHero eyebrow="PRODUCT UNIVERSE / 01" title={<>The right details<br/><em>make the difference.</em></>} text="A focused collection of marine hardware and yacht accessories, organised around the needs of professional buyers." image="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=90"/>
-    <section className="catalogue section-pad"><div className="catalogue-heading"><div><span className="eyebrow">THE COLLECTION</span><h2>Explore our <em>range.</em></h2></div><p>Six product families · 50 planned product selections</p></div>
+    <section className="catalogue section-pad"><div className="catalogue-heading"><div><span className="eyebrow">THE COLLECTION</span><h2>Explore our <em>range.</em></h2></div><p>Six product families · 8 current product selections</p></div>
       <div className="filter-row"><button className={filter==='all'?'filter active':'filter'} onClick={()=>setFilter('all')}>All products <span>50</span></button>{categories.map(c=><button key={c.id} className={filter===c.id?'filter active':'filter'} onClick={()=>setFilter(c.id)}>{c.name}<span>{c.count}</span></button>)}</div>
       <div className="product-grid">{visible.map(p=><Link className="product-card" to={`/products/${p.slug}`} key={p.slug}><div className="product-image"><img src={p.image} alt={p.name}/><span className="product-code">{p.code}</span><span className="product-arrow"><ArrowUpRight size={18}/></span></div><div className="product-info"><div><span className="eyebrow">{getCategory(p.category)?.name}</span><h3>{p.name}</h3></div><ArrowUpRight size={17}/></div></Link>)}</div>
-      <p className="catalogue-note">The products shown are representative catalogue selections. Final materials, finishes, dimensions and specifications are confirmed against each enquiry.</p>
+      <p className="catalogue-note">The products shown are current catalogue selections. Final materials, finishes, dimensions and specifications are confirmed against each enquiry.</p>
     </section>
   </>
 }
@@ -147,5 +203,5 @@ function Contact() {
 function NotFound(){return <main className="not-found"><span className="eyebrow">404 / NOT FOUND</span><h1>This page is<br/><em>off the chart.</em></h1><ButtonLink to="/">Return home</ButtonLink></main>}
 
 export default function App() {
-  return <><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/products" element={<Products/>}/><Route path="/products/:slug" element={<ProductDetail/>}/><Route path="/manufacturing" element={<Manufacturing/>}/><Route path="/solutions" element={<Solutions/>}/><Route path="/resources" element={<Resources/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>
+  return <><Header/><RouteSEO/><main><Routes><Route path="/" element={<Home/>}/><Route path="/products" element={<Products/>}/><Route path="/products/:slug" element={<ProductDetail/>}/><Route path="/manufacturing" element={<Manufacturing/>}/><Route path="/solutions" element={<Solutions/>}/><Route path="/resources" element={<Resources/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>
 }
