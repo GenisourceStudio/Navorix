@@ -9,8 +9,8 @@ const photo = 'https://images.unsplash.com/photo-1569260179102-3c6e5a3b9f4f?auto
 
 const SEO_BASE = 'https://navorix-mu.vercel.app'
 const PAGE_SEO = {
-  '/': { title: 'NAVORIX | Marine Hardware & Yacht Accessories Supplier', description: 'Source marine hardware and yacht accessories with NAVORIX. Explore deck fittings, mooring, plumbing, rigging and yacht interior products for professional B2B buyers.' },
-  '/products': { title: 'Marine Hardware & Yacht Accessories | NAVORIX Products', description: 'Explore NAVORIX marine hardware, mooring and anchoring, plumbing, maintenance, rigging and yacht interior product selections for professional buyers.' },
+  '/': { title: 'NAVORIX | Marine Hardware & Yacht Accessories Supplier', description: 'Source marine hardware and yacht accessories with NAVORIX. Explore 29 products across anchoring and mooring, hull and fluid systems, deck and cabin hardware, bimini fittings, and steering accessories.' },
+  '/products': { title: 'Marine Hardware & Yacht Accessories | NAVORIX Products', description: 'Explore 29 NAVORIX marine hardware selections across anchoring and mooring, hull and fluid systems, deck and cabin hardware, bimini fittings, and steering accessories.' },
   '/solutions': { title: 'Marine Equipment Sourcing for Shipyards & Yacht Builders | NAVORIX', description: 'Marine equipment sourcing support for yacht builders, shipyards, refit teams, repair companies and marine distributors.' },
   '/resources': { title: 'Marine Equipment Buying Guides & Resources | NAVORIX', description: 'Practical marine equipment resources covering stainless steel grades, RFQ preparation, yacht replacement parts and multi-category sourcing.' },
   '/manufacturing': { title: 'Marine Equipment Manufacturing & Supply Capabilities | NAVORIX', description: 'Learn how NAVORIX coordinates marine product selection, China-based manufacturing partners, specification alignment and quality expectations.' },
@@ -119,7 +119,7 @@ function Home() {
         <p>Purposeful marine hardware and yacht accessories.<br className="desktop-only"/> Selected with precision. Made for life on the water.</p>
         <div className="hero-actions"><ButtonLink to="/products">Discover our range</ButtonLink><Link className="hero-secondary" to="/about">The NAVORIX story <ArrowUpRight size={15}/></Link></div>
       </div>
-      <div className="hero-meta"><span>01 — 06 / PRODUCT UNIVERSE</span><span>DESIGNED AROUND THE ELEMENTS</span><a href="#intro">SCROLL TO EXPLORE <ArrowDownRight size={14}/></a></div>
+      <div className="hero-meta"><span>01 — 05 / PRODUCT UNIVERSE</span><span>DESIGNED AROUND THE ELEMENTS</span><a href="#intro">SCROLL TO EXPLORE <ArrowDownRight size={14}/></a></div>
       <div className="hero-vertical">NAVORIX · MARINE EQUIPMENT</div>
     </section>
 
@@ -129,8 +129,8 @@ function Home() {
     </section>
 
     <section className="range-section section-pad">
-      <SectionIntro index="02" kicker="THE COLLECTION" title={<>A complete range.<br/><em>One clear standard.</em></>} text="Explore six product families and eight currently listed product selections for professional marine applications." link="/products" linkText="View all products"/>
-      <div className="category-grid">{categories.map((c, i) => <Link to="/products" className={`category-card category-${i}`} key={c.id}><img src={c.image} alt={c.name}/><div className="category-shade"/><div className="category-top"><span>0{i+1} / 06</span><span>{String(c.count).padStart(2,'0')} ITEMS</span></div><div className="category-bottom"><div><h3>{c.name}</h3><p>{c.description}</p></div><span className="round-arrow"><ArrowUpRight size={19}/></span></div></Link>)}</div>
+      <SectionIntro index="02" kicker="THE COLLECTION" title={<>A complete range.<br/><em>One clear standard.</em></>} text="Explore five product families and 29 product selections for professional marine applications." link="/products" linkText="View all products"/>
+      <div className="category-grid">{categories.map((c, i) => <Link to="/products" className={`category-card category-${i}`} key={c.id}><img src={c.image} alt={c.name}/><div className="category-shade"/><div className="category-top"><span>0{i+1} / 05</span><span>{String(c.count).padStart(2,'0')} ITEMS</span></div><div className="category-bottom"><div><h3>{c.name}</h3><p>{c.description}</p></div><span className="round-arrow"><ArrowUpRight size={19}/></span></div></Link>)}</div>
     </section>
 
     <section className="manifesto">
@@ -160,8 +160,8 @@ function Products() {
   const visible = useMemo(() => filter === 'all' ? products : products.filter(p => p.category === filter), [filter])
   return <>
     <PageHero eyebrow="PRODUCT UNIVERSE / 01" title={<>The right details<br/><em>make the difference.</em></>} text="A focused collection of marine hardware and yacht accessories, organised around the needs of professional buyers." image="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=90"/>
-    <section className="catalogue section-pad"><div className="catalogue-heading"><div><span className="eyebrow">THE COLLECTION</span><h2>Explore our <em>range.</em></h2></div><p>Six product families · 8 current product selections</p></div>
-      <div className="filter-row"><button className={filter==='all'?'filter active':'filter'} onClick={()=>setFilter('all')}>All products <span>50</span></button>{categories.map(c=><button key={c.id} className={filter===c.id?'filter active':'filter'} onClick={()=>setFilter(c.id)}>{c.name}<span>{c.count}</span></button>)}</div>
+    <section className="catalogue section-pad"><div className="catalogue-heading"><div><span className="eyebrow">THE COLLECTION</span><h2>Explore our <em>range.</em></h2></div><p>Five product families · 29 product selections</p></div>
+      <div className="filter-row"><button className={filter==='all'?'filter active':'filter'} onClick={()=>setFilter('all')}>All products <span>{products.length}</span></button>{categories.map(c=><button key={c.id} className={filter===c.id?'filter active':'filter'} onClick={()=>setFilter(c.id)}>{c.name}<span>{c.count}</span></button>)}</div>
       <div className="product-grid">{visible.map(p=><Link className="product-card" to={`/products/${p.slug}`} key={p.slug}><div className="product-image"><img src={p.image} alt={p.name}/><span className="product-code">{p.code}</span><span className="product-arrow"><ArrowUpRight size={18}/></span></div><div className="product-info"><div><span className="eyebrow">{getCategory(p.category)?.name}</span><h3>{p.name}</h3></div><ArrowUpRight size={17}/></div></Link>)}</div>
       <p className="catalogue-note">The products shown are current catalogue selections. Final materials, finishes, dimensions and specifications are confirmed against each enquiry.</p>
     </section>
